@@ -1,0 +1,183 @@
+# SafeSchool.AI 🛡️
+
+**SafeSchool.AI** — ბულინგის პრევენციის ვებ-პლატფორმა სკოლის მოსწავლეებისთვის. მომხმარებელს შეუძლია ბულინგის შემთხვევის შესახებ შეტყობინების გაგზავნა ანონიმურად ან საკუთარი სახელით, თავისი რეპორტების მართვა და Google Gemini-ზე დაფუძნებულ AI მრჩეველთან საუბარი.
+
+GEOLAB-ის საფინალო პროექტი — სრული სტეკის აპლიკაცია (React + Express + MongoDB + Gemini AI).
+
+## ბმულები
+
+- 🌐 ცოცხალი აპლიკაცია (Vercel): `<Vercel-ის ბმული>`
+- ⚙️ API (Render): `<Render-ის ბმული>`
+- 💻 GitHub: `<რეპოზიტორიის ბმული>`
+
+## ფუნქციონალი
+
+- რეგისტრაცია / შესვლა / გასვლა — **bcrypt** ჰეშირება + **JWT** ავტორიზაცია
+- დაცული გვერდი „ჩემი რეპორტები" (`ProtectedRoute` — ავტორიზაციის გარეშე გადამისამართება `/login`-ზე)
+- ბულინგის შესახებ შეტყობინების გაგზავნა:
+  - **ანონიმურად** — არ უკავშირდება ანგარიშს (`user: null`)
+  - **სახელით** — ავტორიზებული მომხმარებლის რეპორტი მის ანგარიშზე ინახება
+- „ჩემი რეპორტები": სია, სტატუსები (მოლოდინში / განხილვაში / მოგვარებული), რედაქტირება, წაშლა
+- ადმინისტრატორი: ყველა რეპორტის ნახვა და სტატუსის შეცვლა
+- **AI მრჩეველი (Google Gemini API)** — მხოლოდ სერვერიდან, გასაღები `.env`-ში
+- ვალიდაცია და შეცდომების დამუშავება ორივე მხარეს (ქართული შეტყობინებებით)
+- Loading / Error / Empty / Success მდგომარეობები
+- რესპონსიული დიზაინი (მობილური მენიუთი)
+- TBC-ის ლოგო ფუტერში → [TBC Education](https://www.tbcacademy.ge/)
+
+## ტექნოლოგიები
+
+| ფენა | ტექნოლოგია |
+|---|---|
+| Frontend | React 19, Vite, React Router, Axios, Lucide Icons |
+| Backend | Node.js, Express 5 |
+| მონაცემთა ბაზა | MongoDB Atlas, Mongoose |
+| ავტორიზაცია | bcryptjs, JSON Web Token (JWT) |
+| AI | Google Gemini API (`gemini-3.5-flash-lite` + fallback მოდელები) |
+| დეპლოი | Vercel (client), Render (server), MongoDB Atlas (database) |
+
+## პროექტის სტრუქტურა
+
+```
+Final Project/
+├── client/                          # React (Vite) ფრონტ-ენდი
+│   ├── public/tbc-logo.svg
+│   └── src/
+│       ├── api/axios.js             # Axios ინსტანსი (Bearer ტოკენი, VITE_API_URL)
+│       ├── components/ProtectedRoute.jsx
+│       ├── context/AuthContext.jsx
+│       ├── pages/AiAdvisor.jsx      # AI მრჩეველი (ჩატი)
+│       ├── pages/Login.jsx
+│       ├── pages/MyReports.jsx      # ჩემი რეპორტები (დაცული)
+│       ├── pages/Report.jsx         # შეტყობინების ფორმა
+│       └── App.jsx                  # მთავარი გვერდი + მარშრუტიზაცია
+└── server/                          # Express REST API
+    ├── middleware/authMiddleware.js # protect, optionalAuth, adminOnly
+    ├── models/User.js, Report.js
+    ├── routes/authRoutes.js, reportRoutes.js, aiRoutes.js
+    ├── services/geminiService.js
+    └── server.js
+```
+
+## გაშვება ლოკალურად
+
+### მოთხოვნები
+
+- Node.js 18+
+- MongoDB Atlas ანგარიში (ან ლოკალური MongoDB)
+
+### 1. სერვერი
+
+```bash
+cd server
+npm install
+```
+
+შექმენი `server/.env` (ნიმუში — `server/.env.example`):
+
+```env
+MONGO_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/safeschool
+JWT_SECRET=random_long_secret
+GEMINI_API_KEY=your_google_ai_studio_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+```bash
+npm run dev      # http://localhost:5000
+```
+
+### 2. კლიენტი
+
+```bash
+cd client
+npm install
+npm run dev      # http://localhost:5173
+```
+
+სურვილისამებრ `client/.env`:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+თუ არ ჩაწერ, ნაგულისხმევად გამოიყენება `http://localhost:5000/api`.
+
+## API ენდპოინტები
+
+### ავტორიზაცია — `/api/auth`
+
+| მეთოდი | მისამართი | წვდომა | აღწერა |
+|---|---|---|---|
+| POST | `/api/auth/register` | საჯარო | რეგისტრაცია: `{ name, email, password }` → `{ token, user }` |
+| POST | `/api/auth/login` | საჯარო | შესვლა: `{ email, password }` → `{ token, user }` |
+| GET | `/api/auth/me` | ავტორიზებული | მიმდინარე მომხმარებელი (`Authorization: Bearer <token>`) |
+
+### რეპორტები — `/api/reports`
+
+| მეთოდი | მისამართი | წვდომა | აღწერა |
+|---|---|---|---|
+| POST | `/api/reports` | საჯარო | ახალი რეპორტი: `{ category, description, location, anonymous, name, email }` |
+| GET | `/api/reports/my` | ავტორიზებული | მხოლოდ საკუთარი (სახელით გაგზავნილი) რეპორტები |
+| GET | `/api/reports` | ადმინი | ყველა რეპორტი |
+| GET | `/api/reports/:id` | მფლობელი / ადმინი | ერთი რეპორტი |
+| PUT | `/api/reports/:id` | მფლობელი / ადმინი | განახლება (`status` — მხოლოდ ადმინი) |
+| DELETE | `/api/reports/:id` | მფლობელი / ადმინი | წაშლა |
+
+- `category`: `verbal | physical | social | cyber | other`
+- `description`: 10–5000 სიმბოლო
+- `status`: `Pending | In Review | Resolved` (ნაგულისხმევი — `Pending`)
+
+### AI მრჩეველი — `/api/ai`
+
+| მეთოდი | მისამართი | წვდომა | აღწერა |
+|---|---|---|---|
+| POST | `/api/ai/advice` | საჯარო (ლიმიტი: 15 მოთხოვნა / 10 წთ ერთ IP-ზე) | `{ message, history? }` → `{ reply }` |
+
+- `message`: 2–1500 სიმბოლო
+- `history`: მაქსიმუმ 12 ელემენტი, თითოეული `{ role: "user" | "model", text }`
+- Gemini API იძახება მხოლოდ სერვერზე — `GEMINI_API_KEY` ფრონტ-ენდში არ ჩანს
+- თუ მთავარი მოდელი გადატვირთულია (503/429) ან მიუწვდომელია (404), სერვისი ავტომატურად სცდის fallback მოდელებს
+
+## ავტორიზაცია და როლები
+
+- პაროლი ჰეშირდება `bcrypt`-ით (10 რაუნდი), ბაზაში ღიად არ ინახება
+- JWT ტოკენი მოქმედებს 1 დღე, იგზავნება `Authorization: Bearer <token>` header-ით
+- რეგისტრაციისას მომხმარებელი ხდება `student`; ადმინის მისაღებად MongoDB Atlas-ში `users` კოლექციაში `role` ველს მიუთითე `"admin"`
+- ანონიმური რეპორტი არასდროს უკავშირდება ანგარიშს, მაშინაც კი, თუ მომხმარებელი ავტორიზებულია
+
+## უსაფრთხოება
+
+- `.env` და `node_modules` არ ინახება რეპოზიტორიაში (`.gitignore`)
+- სერვერზე ვალიდირდება ყველა ველი: ტიპები, სიგრძეები, enum-ები, ელფოსტის ფორმატი, ObjectId
+- მასიური მინიჭებისგან დაცვა (`pickReportFields`) — მომხმარებელი ვერ შეცვლის `status`-სა და `user`-ს
+- დაცული მარშრუტები: `protect`, `optionalAuth`, `adminOnly` მიდლვეარები
+
+## ტესტირება (Postman / Thunder Client)
+
+მაგალითი მოთხოვნები:
+
+```http
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{ "name": "ნინო", "email": "nino@example.com", "password": "password123" }
+```
+
+```http
+POST http://localhost:5000/api/reports
+Content-Type: application/json
+Authorization: Bearer <token>
+
+{ "category": "verbal", "description": "სკოლაში მეძახიან...", "location": "დერეფანი", "anonymous": false, "name": "ნინო", "email": "nino@example.com" }
+```
+
+```http
+POST http://localhost:5000/api/ai/advice
+Content-Type: application/json
+
+{ "message": "სკოლაში დამცინიან, რა ვქნა?" }
+```
+
+## ავტორი
+
+- `ნიკა ტორონჯაძე` — GEOLAB Final Project
