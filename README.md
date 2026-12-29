@@ -6,9 +6,9 @@ GEOLAB-ის საფინალო პროექტი — სრული
 
 ## ბმულები
 
-- 🌐 ცოცხალი აპლიკაცია (Vercel): `<Vercel-ის ბმული>`
-- ⚙️ API (Render): `<Render-ის ბმული>`
-- 💻 GitHub: `<რეპოზიტორიის ბმული>`
+- 🌐 ცოცხალი აპლიკაცია (Render Static Site): https://afeschool-ai-web.onrender.com
+- ⚙️ API (Render Web Service): https://safeschool-ai-8xuz.onrender.com
+- 💻 GitHub: https://github.com/nikatoro2011-png/safeschool.ai
 
 ## ფუნქციონალი
 
@@ -20,10 +20,12 @@ GEOLAB-ის საფინალო პროექტი — სრული
 - „ჩემი რეპორტები": სია, სტატუსები (მოლოდინში / განხილვაში / მოგვარებული), რედაქტირება, წაშლა
 - ადმინისტრატორი: ყველა რეპორტის ნახვა და სტატუსის შეცვლა
 - **AI მრჩეველი (Google Gemini API)** — მხოლოდ სერვერიდან, გასაღები `.env`-ში
-- ვალიდაცია და შეცდომების დამუშავება ორივე მხარეს (ქართული შეტყობინებებით)
+- ვალიდაცია და შეცდომების დამუშავება ორივე მხარეს
 - Loading / Error / Empty / Success მდგომარეობები
 - რესპონსიული დიზაინი (მობილური მენიუთი)
-- TBC-ის ლოგო ფუტერში → [TBC Education](https://www.tbcacademy.ge/)
+- 🌙 ღია / ბნელი თემა (`ThemeToggle`, არჩევანი ინახება `localStorage`-ში)
+- 🌐 4 ენა: ქართული, English, Русский, Español (`LanguageContext`, `i18n/translations.js`)
+- TBC-ის ლოგო ფუტერში → [TBC Education](https://www.tbceducation.ge/)
 
 ## ტექნოლოგიები
 
@@ -34,7 +36,7 @@ GEOLAB-ის საფინალო პროექტი — სრული
 | მონაცემთა ბაზა | MongoDB Atlas, Mongoose |
 | ავტორიზაცია | bcryptjs, JSON Web Token (JWT) |
 | AI | Google Gemini API (`gemini-3.5-flash-lite` + fallback მოდელები) |
-| დეპლოი | Vercel (client), Render (server), MongoDB Atlas (database) |
+| დეპლოი | Render — Static Site (client) + Web Service (server), MongoDB Atlas (database) |
 
 ## პროექტის სტრუქტურა
 
@@ -42,14 +44,20 @@ GEOLAB-ის საფინალო პროექტი — სრული
 Final Project/
 ├── client/                          # React (Vite) ფრონტ-ენდი
 │   ├── public/tbc-logo.svg
+│   ├── vercel.json                  # SPA rewrite (Vercel-ისთვის, სურვილისამებრ)
 │   └── src/
 │       ├── api/axios.js             # Axios ინსტანსი (Bearer ტოკენი, VITE_API_URL)
 │       ├── components/ProtectedRoute.jsx
+│       ├── components/LanguageSwitcher.jsx  # 🌐 ენის ამრჩევი
 │       ├── context/AuthContext.jsx
+│       ├── context/LanguageContext.jsx      # ენის state + t() ფუნქცია
+│       ├── i18n/translations.js     # 4 ენის თარგმანები (ka / en / ru / es)
 │       ├── pages/AiAdvisor.jsx      # AI მრჩეველი (ჩატი)
 │       ├── pages/Login.jsx
 │       ├── pages/MyReports.jsx      # ჩემი რეპორტები (დაცული)
 │       ├── pages/Report.jsx         # შეტყობინების ფორმა
+│       ├── ThemeToggle.jsx          # 🌙 თემის გადამრთველი
+│       ├── dark.css                 # ბნელი თემის სტილები (html[data-theme="dark"])
 │       └── App.jsx                  # მთავარი გვერდი + მარშრუტიზაცია
 └── server/                          # Express REST API
     ├── middleware/authMiddleware.js # protect, optionalAuth, adminOnly
@@ -101,6 +109,19 @@ VITE_API_URL=http://localhost:5000/api
 ```
 
 თუ არ ჩაწერ, ნაგულისხმევად გამოიყენება `http://localhost:5000/api`.
+
+## დეპლოი (Render)
+
+| | Frontend — Static Site | Backend — Web Service |
+|---|---|---|
+| Root Directory | `client` | `server` |
+| Build Command | `npm install && npm run build` | `npm install` |
+| Start / Publish | `dist` | `node server.js` |
+| ცვლადები | `VITE_API_URL=https://safeschool-ai-8xuz.onrender.com/api` | `MONGO_URI`, `JWT_SECRET`, `GEMINI_API_KEY`, `GEMINI_MODEL` |
+
+- **SPA rewrite** (Static Site → Settings → Redirects/Rewrites): `/*` → `/index.html`, Action: `Rewrite` — რომ `/report`, `/login`, `/ai-advisor`, `/my-reports` გვერდის განახლებაზეც იხსნას.
+- `VITE_API_URL` იწერება ბილდის დროს — ცვლადის შეცვლის შემდეგ საჭიროა ხელახალი დეპლოი (Manual Deploy).
+- CORS სერვერზე ღიაა (`cors()`), ავტორიზაცია JWT-ით მიდის `Authorization: Bearer` header-ით, ამიტომ სხვა დომენიდან მუშაობს.
 
 ## API ენდპოინტები
 
