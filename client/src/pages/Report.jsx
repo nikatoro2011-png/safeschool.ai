@@ -1,7 +1,7 @@
-
 import { useEffect, useState } from "react";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 
 import {
   ShieldCheck,
@@ -18,6 +18,7 @@ import "./Report.css";
 
 function Report() {
   const { user } = useAuth();
+  const { t } = useLanguage();
 
   const [anonymous, setAnonymous] = useState(true);
 
@@ -59,17 +60,17 @@ function Report() {
     setError("");
 
     if (!form.category) {
-      setError("გთხოვ, აირჩიო ბულინგის ტიპი.");
+      setError(t("errors.category"));
       return;
     }
 
     if (form.description.trim().length < 10) {
-      setError("აღწერა უნდა შეიცავდეს მინიმუმ 10 სიმბოლოს.");
+      setError(t("errors.descriptionMin"));
       return;
     }
 
     if (!anonymous && !form.name.trim()) {
-      setError("გთხოვ, მიუთითო შენი სახელი.");
+      setError(t("errors.nameRequired"));
       return;
     }
 
@@ -78,7 +79,7 @@ function Report() {
       form.email.trim() &&
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)
     ) {
-      setError("გთხოვ, მიუთითო სწორი ელფოსტა.");
+      setError(t("errors.emailInvalid"));
       return;
     }
 
@@ -105,8 +106,7 @@ function Report() {
       console.error("Report error:", err.response?.data || err);
 
       setError(
-        err.response?.data?.message ||
-        "შეტყობინების გაგზავნა ვერ მოხერხდა. სცადე თავიდან."
+        err.response?.data?.message || t("errors.sendFailed")
       );
 
     } finally {
@@ -127,7 +127,7 @@ function Report() {
 
         <Link to="/" className="back-link">
           <ArrowLeft size={17} />
-          მთავარზე დაბრუნება
+          {t("common.backHome")}
         </Link>
       </header>
 
@@ -135,17 +135,14 @@ function Report() {
 
         <div className="report-heading">
           <span className="section-label">
-            YOUR VOICE MATTERS
+            {t("report.label")}
           </span>
 
           <h1>
-            მოგვისმინე. <span>ჩვენ შენთან ვართ.</span>
+            {t("report.titleA")} <span>{t("report.titleB")}</span>
           </h1>
 
-          <p>
-            გაგვიზიარე მომხდარი. შენი შეტყობინება დაგვეხმარება
-            უსაფრთხო სასკოლო გარემოს შექმნაში.
-          </p>
+          <p>{t("report.desc")}</p>
         </div>
 
         {success ? (
@@ -153,15 +150,12 @@ function Report() {
           <div className="success-card">
             <CheckCircle size={65} color="#42ae82" />
 
-            <h2>შეტყობინება მიღებულია!</h2>
+            <h2>{t("report.successTitle")}</h2>
 
-            <p>
-              მადლობა ნდობისთვის. გახსოვდეს, რომ დახმარების
-              თხოვნა გამბედაობაა.
-            </p>
+            <p>{t("report.successText")}</p>
 
             <Link to="/" className="btn-primary">
-              მთავარ გვერდზე დაბრუნება
+              {t("report.successBtn")}
             </Link>
           </div>
 
@@ -177,18 +171,14 @@ function Report() {
 
               <div>
                 <strong>
-                  შენი უსაფრთხოება მნიშვნელოვანია
+                  {t("report.privacyTitle")}
                 </strong>
 
-                <p>
-                  შენ თავად ირჩევ, მიუთითო თუ არა შენი ვინაობა.
-                </p>
+                <p>{t("report.privacyText")}</p>
               </div>
             </div>
 
-            <h3>
-              როგორ გსურს შეტყობინების გაგზავნა?
-            </h3>
+            <h3>{t("report.identityQ")}</h3>
 
             <div className="identity-options">
 
@@ -203,11 +193,9 @@ function Report() {
               >
                 <ShieldCheck size={24} />
 
-                <strong>ანონიმურად</strong>
+                <strong>{t("report.anon")}</strong>
 
-                <small>
-                  ჩემი ვინაობა არ გამოჩნდება
-                </small>
+                <small>{t("report.anonSub")}</small>
               </button>
 
               <button
@@ -221,11 +209,9 @@ function Report() {
               >
                 <Heart size={24} />
 
-                <strong>ჩემი სახელით</strong>
+                <strong>{t("report.named")}</strong>
 
-                <small>
-                  მინდა დამიკავშირდნენ
-                </small>
+                <small>{t("report.namedSub")}</small>
               </button>
 
             </div>
@@ -234,19 +220,17 @@ function Report() {
 
               <div className="form-group">
 
-                <label>სახელი *</label>
+                <label>{t("report.nameLabel")}</label>
 
                 <input
                   name="name"
                   value={form.name}
                   onChange={handleChange}
-                  placeholder="შეიყვანე შენი სახელი"
+                  placeholder={t("report.namePlaceholder")}
                   required
                 />
 
-                <label>
-                  ელფოსტა (არასავალდებულო)
-                </label>
+                <label>{t("report.emailLabel")}</label>
 
                 <input
                   name="email"
@@ -261,9 +245,7 @@ function Report() {
 
             <div className="form-group">
 
-              <label>
-                რა ტიპის ბულინგს ეხება შემთხვევა? *
-              </label>
+              <label>{t("report.categoryLabel")}</label>
 
               <select
                 name="category"
@@ -271,58 +253,42 @@ function Report() {
                 onChange={handleChange}
                 required
               >
-                <option value="">
-                  აირჩიე კატეგორია
-                </option>
+                <option value="">{t("report.categoryPlaceholder")}</option>
 
-                <option value="verbal">
-                  ვერბალური ბულინგი
-                </option>
+                <option value="verbal">{t("report.catVerbal")}</option>
 
-                <option value="physical">
-                  ფიზიკური ბულინგი
-                </option>
+                <option value="physical">{t("report.catPhysical")}</option>
 
-                <option value="social">
-                  სოციალური ბულინგი
-                </option>
+                <option value="social">{t("report.catSocial")}</option>
 
-                <option value="cyber">
-                  კიბერბულინგი
-                </option>
+                <option value="cyber">{t("report.catCyber")}</option>
 
-                <option value="other">
-                  სხვა
-                </option>
+                <option value="other">{t("report.catOther")}</option>
 
               </select>
 
-              <label>სად მოხდა შემთხვევა?</label>
+              <label>{t("report.locationLabel")}</label>
 
               <input
                 name="location"
                 value={form.location}
                 onChange={handleChange}
-                placeholder="მაგალითად: სკოლის დერეფანში"
+                placeholder={t("report.locationPlaceholder")}
               />
 
-              <label>
-                მოგვიყევი, რა მოხდა *
-              </label>
+              <label>{t("report.descLabel")}</label>
 
               <textarea
                 name="description"
                 value={form.description}
                 onChange={handleChange}
-                placeholder="შეგიძლია აღწერო მომხდარი..."
+                placeholder={t("report.descPlaceholder")}
                 rows="6"
                 minLength={10}
                 required
               />
 
-              <small className="form-hint">
-                არ მიუთითო პაროლები ან სხვა პირადი საიდუმლო ინფორმაცია.
-              </small>
+              <small className="form-hint">{t("report.hint")}</small>
 
             </div>
 
@@ -337,17 +303,12 @@ function Report() {
               className="submit-report"
               disabled={loading}
             >
-              {loading
-                ? "იგზავნება..."
-                : "შეტყობინების გაგზავნა"
-              }
+              {loading ? t("report.sending") : t("report.submit")}
 
               {!loading && <Send size={18} />}
             </button>
 
-            <p className="form-footer">
-              შენი შეტყობინება ინახება მონაცემთა ბაზაში.
-            </p>
+            <p className="form-footer">{t("report.footer")}</p>
 
           </form>
 

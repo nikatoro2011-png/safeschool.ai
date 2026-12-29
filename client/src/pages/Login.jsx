@@ -2,10 +2,12 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ShieldCheck, Mail, Lock, User, ArrowRight, Heart } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 import "./Login.css";
 
 function Login() {
   const { register, login } = useAuth();
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from?.pathname || "/";
@@ -41,17 +43,17 @@ function Login() {
     if (loading) return;
 
     if (isRegister && form.name.trim().length < 2) {
-      setMessage("სახელი უნდა შედგებოდეს მინიმუმ 2 სიმბოლოსგან.");
+      setMessage(t("errors.nameMin"));
       return;
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      setMessage("გთხოვ, მიუთითე სწორი ელფოსტა.");
+      setMessage(t("errors.emailInvalid"));
       return;
     }
 
     if (form.password.length < 8) {
-      setMessage("პაროლი მინიმუმ 8 სიმბოლო უნდა იყოს.");
+      setMessage(t("errors.passwordMin"));
       return;
     }
 
@@ -76,13 +78,9 @@ function Login() {
       navigate(from, { replace: true });
     } catch (error) {
       if (error.response) {
-        setMessage(
-          error.response.data?.message || "დაფიქსირდა შეცდომა. სცადე თავიდან.",
-        );
+        setMessage(error.response.data?.message || t("errors.generic"));
       } else {
-        setMessage(
-          "სერვერთან დაკავშირება ვერ მოხერხდა. შეამოწმე ინტერნეტი და სცადე თავიდან.",
-        );
+        setMessage(t("errors.network"));
       }
 
       setLoading(false);
@@ -100,7 +98,7 @@ function Login() {
         </Link>
 
         <Link to="/" className="login-back">
-          მთავარზე დაბრუნება
+          {t("common.backHome")}
         </Link>
       </header>
 
@@ -110,16 +108,14 @@ function Login() {
             <Heart size={30} />
           </div>
 
-          <span className="section-label">WELCOME TO SAFESCHOOL</span>
+          <span className="section-label">{t("login.welcome")}</span>
 
           <h1>
-            {isRegister ? "შემოგვიერთდი!" : "კეთილი იყოს შენი დაბრუნება!"}
+            {isRegister ? t("login.titleRegister") : t("login.titleLogin")}
           </h1>
 
           <p className="login-subtitle">
-            {isRegister
-              ? "შექმენი ანგარიში და გახდი უსაფრთხო სკოლის ნაწილი."
-              : "შედი შენს ანგარიშზე და განაგრძე."}
+            {isRegister ? t("login.subRegister") : t("login.subLogin")}
           </p>
 
           <div className="login-tabs">
@@ -128,7 +124,7 @@ function Login() {
               className={isRegister ? "active" : ""}
               onClick={() => switchTab(true)}
             >
-              რეგისტრაცია
+              {t("login.tabRegister")}
             </button>
 
             <button
@@ -136,14 +132,14 @@ function Login() {
               className={!isRegister ? "active" : ""}
               onClick={() => switchTab(false)}
             >
-              შესვლა
+              {t("login.tabLogin")}
             </button>
           </div>
 
           <form onSubmit={handleSubmit}>
             {isRegister && (
               <div className="login-field">
-                <label>სახელი</label>
+                <label>{t("login.name")}</label>
 
                 <div className="login-input">
                   <User size={18} />
@@ -152,7 +148,7 @@ function Login() {
                     name="name"
                     value={form.name}
                     onChange={handleChange}
-                    placeholder="შეიყვანე სახელი"
+                    placeholder={t("login.namePlaceholder")}
                     required
                   />
                 </div>
@@ -160,7 +156,7 @@ function Login() {
             )}
 
             <div className="login-field">
-              <label>ელფოსტა</label>
+              <label>{t("login.email")}</label>
 
               <div className="login-input">
                 <Mail size={18} />
@@ -177,7 +173,7 @@ function Login() {
             </div>
 
             <div className="login-field">
-              <label>პაროლი</label>
+              <label>{t("login.password")}</label>
 
               <div className="login-input">
                 <Lock size={18} />
@@ -187,7 +183,7 @@ function Login() {
                   name="password"
                   value={form.password}
                   onChange={handleChange}
-                  placeholder="შეიყვანე პაროლი"
+                  placeholder={t("login.passwordPlaceholder")}
                   minLength={8}
                   required
                 />
@@ -203,18 +199,18 @@ function Login() {
             <button className="login-submit" type="submit" disabled={loading}>
               {loading
                 ? isRegister
-                  ? "მიმდინარეობს რეგისტრაცია..."
-                  : "მიმდინარეობს შესვლა..."
+                  ? t("login.registering")
+                  : t("login.loggingIn")
                 : isRegister
-                  ? "ანგარიშის შექმნა"
-                  : "შესვლა"}
+                  ? t("login.createAccount")
+                  : t("login.tabLogin")}
 
               {!loading && <ArrowRight size={18} />}
             </button>
           </form>
 
           <p className="login-footer">
-            შენი უსაფრთხოება ჩვენი პრიორიტეტია.
+            {t("login.footer")}
             <ShieldCheck size={15} />
           </p>
         </div>

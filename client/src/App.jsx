@@ -18,16 +18,21 @@ import { useState } from "react";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 
 import "./App.css";
+import "./dark.css";
+import ThemeToggle from "./ThemeToggle";
+import LanguageSwitcher from "./components/LanguageSwitcher";
 import Report from "./pages/Report";
 import Login from "./pages/Login";
 import MyReports from "./pages/MyReports";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AiAdvisor from "./pages/AiAdvisor";
 import { useAuth } from "./context/AuthContext";
+import { useLanguage } from "./context/LanguageContext";
 
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { user, logout } = useAuth();
+  const { t } = useLanguage();
 
   return (
     <div className="website">
@@ -45,26 +50,26 @@ function Home() {
         <button
           className="mobile-menu"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
+          aria-label={t("nav.toggle")}
         >
           {menuOpen ? <X /> : <Menu />}
         </button>
 
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
           <a href="#about" onClick={() => setMenuOpen(false)}>
-            ჩვენ შესახებ
+            {t("nav.about")}
           </a>
 
           <a href="#problems" onClick={() => setMenuOpen(false)}>
-            ბულინგის ტიპები
+            {t("nav.types")}
           </a>
 
           <a href="#mission" onClick={() => setMenuOpen(false)}>
-            ჩვენი მისია
+            {t("nav.mission")}
           </a>
 
           <a href="#help" onClick={() => setMenuOpen(false)}>
-            დახმარება
+            {t("nav.help")}
           </a>
 
           <Link
@@ -73,12 +78,12 @@ function Home() {
             onClick={() => setMenuOpen(false)}
           >
             <Sparkles size={14} />
-            AI მრჩეველი
+            {t("nav.ai")}
           </Link>
 
           {user && (
             <Link to="/my-reports" onClick={() => setMenuOpen(false)}>
-              ჩემი რეპორტები
+              {t("nav.myReports")}
             </Link>
           )}
 
@@ -98,18 +103,18 @@ function Home() {
                 }}
               >
                 <LogOut size={15} />
-                გასვლა
+                {t("nav.logout")}
               </button>
             </>
           ) : (
             <Link to="/login" onClick={() => setMenuOpen(false)}>
-              შესვლა / რეგისტრაცია
+              {t("nav.login")}
             </Link>
           )}
         </nav>
 
         <Link to="/report" className="nav-cta">
-          მიიღე დახმარება <ArrowRight size={16} />
+          {t("nav.cta")} <ArrowRight size={16} />
         </Link>
       </header>
 
@@ -119,38 +124,34 @@ function Home() {
           <div className="hero-content">
             <div className="eyebrow">
               <Sparkles size={15} />
-              EVERY STUDENT MATTERS
+              {t("hero.eyebrow")}
             </div>
 
             <h1>
-              შექმენი სკოლა, სადაც ყველა
-              <span> თავს უსაფრთხოდ გრძნობს.</span>
+              {t("hero.titleA")}
+              <span> {t("hero.titleB")}</span>
             </h1>
 
-            <p className="hero-description">
-              ბულინგის პრევენცია იწყება ერთმანეთის მოსმენით. ჩვენ გთავაზობთ
-              უსაფრთხო სივრცეს, ცოდნასა და მხარდაჭერას უკეთესი სასკოლო
-              გარემოსთვის.
-            </p>
+            <p className="hero-description">{t("hero.description")}</p>
 
             <div className="hero-actions">
               <Link to="/report" className="btn-primary">
-                დახმარების მიღება <ArrowRight size={18} />
+                {t("hero.ctaHelp")} <ArrowRight size={18} />
               </Link>
 
               <a href="#about" className="btn-secondary">
-                გაიგე მეტი
+                {t("hero.ctaMore")}
               </a>
 
               {user ? (
                 <Link to="/my-reports" className="btn-secondary">
                   <User size={18} />
-                  გამარჯობა, {user.name}
+                  {t("hero.greeting", { name: user.name })}
                 </Link>
               ) : (
                 <Link to="/login" className="btn-secondary">
                   <User size={18} />
-                  ჩემი ანგარიში
+                  {t("hero.account")}
                 </Link>
               )}
             </div>
@@ -159,7 +160,7 @@ function Home() {
               <div className="trust-icon">
                 <Heart size={17} />
               </div>
-              <span>შენი ხმა მნიშვნელოვანია. შენ მარტო არ ხარ.</span>
+              <span>{t("hero.trust")}</span>
             </div>
           </div>
 
@@ -169,7 +170,7 @@ function Home() {
             <div className="art-card">
               <div className="art-top">
                 <span className="art-dot"></span>
-                <span>SAFE SPACE</span>
+                <span>{t("art.safeSpace")}</span>
                 <ShieldCheck size={19} />
               </div>
 
@@ -195,8 +196,8 @@ function Home() {
               </div>
 
               <div className="art-message">
-                <h3>Together, we're stronger.</h3>
-                <p>Kindness makes a difference.</p>
+                <h3>{t("art.together")}</h3>
+                <p>{t("art.kindness")}</p>
               </div>
             </div>
 
@@ -205,8 +206,8 @@ function Home() {
                 <HeartHandshake size={22} />
               </div>
               <div>
-                <strong>იყავი კეთილი</strong>
-                <small>ყოველდღე</small>
+                <strong>{t("art.kindTitle")}</strong>
+                <small>{t("art.kindSub")}</small>
               </div>
             </div>
 
@@ -215,8 +216,8 @@ function Home() {
                 <ShieldCheck size={22} />
               </div>
               <div>
-                <strong>შენ დაცული ხარ</strong>
-                <small>შენი ხმა ისმის</small>
+                <strong>{t("art.safeTitle")}</strong>
+                <small>{t("art.safeSub")}</small>
               </div>
             </div>
           </div>
@@ -227,24 +228,24 @@ function Home() {
           <div className="stat-item">
             <Users size={25} />
             <div>
-              <strong>ყველა</strong>
-              <span>მოსწავლე მნიშვნელოვანია</span>
+              <strong>{t("stats.all")}</strong>
+              <span>{t("stats.allSub")}</span>
             </div>
           </div>
 
           <div className="stat-item">
             <HeartHandshake size={25} />
             <div>
-              <strong>მხარდაჭერა</strong>
-              <span>შენ მარტო არ ხარ</span>
+              <strong>{t("stats.support")}</strong>
+              <span>{t("stats.supportSub")}</span>
             </div>
           </div>
 
           <div className="stat-item">
             <ShieldCheck size={25} />
             <div>
-              <strong>უსაფრთხოება</strong>
-              <span>ჩვენი მთავარი მიზანი</span>
+              <strong>{t("stats.safety")}</strong>
+              <span>{t("stats.safetySub")}</span>
             </div>
           </div>
         </section>
@@ -252,16 +253,13 @@ function Home() {
         {/* ABOUT */}
         <section className="section about-section" id="about">
           <div className="section-heading">
-            <span className="section-label">ABOUT US</span>
+            <span className="section-label">{t("about.label")}</span>
 
             <h2>
-              რა არის <span>SafeSchool AI?</span>
+              {t("about.titleA")} <span>{t("about.titleB")}</span>
             </h2>
 
-            <p>
-              პლატფორმა, რომელიც აერთიანებს ცოდნას, მხარდაჭერასა და ტექნოლოგიას
-              ბულინგის პრევენციისთვის.
-            </p>
+            <p>{t("about.desc")}</p>
           </div>
 
           <div className="feature-grid">
@@ -270,14 +268,12 @@ function Home() {
                 <ShieldCheck size={27} />
               </div>
 
-              <h3>უსაფრთხო სივრცე</h3>
+              <h3>{t("about.card1Title")}</h3>
 
-              <p>
-                ყველა მოსწავლეს აქვს უფლება ისწავლოს მშვიდ და მეგობრულ გარემოში.
-              </p>
+              <p>{t("about.card1Text")}</p>
 
               <a href="#help">
-                გაიგე მეტი <ChevronRight size={16} />
+                {t("about.more")} <ChevronRight size={16} />
               </a>
             </article>
 
@@ -286,15 +282,12 @@ function Home() {
                 <MessageCircle size={27} />
               </div>
 
-              <h3>მხარდაჭერა</h3>
+              <h3>{t("about.card2Title")}</h3>
 
-              <p>
-                მიიღე ინფორმაცია, გაუზიარე შენი პრობლემა სანდო ადამიანს და
-                მოითხოვე დახმარება.
-              </p>
+              <p>{t("about.card2Text")}</p>
 
               <a href="#help">
-                გაიგე მეტი <ChevronRight size={16} />
+                {t("about.more")} <ChevronRight size={16} />
               </a>
             </article>
 
@@ -303,15 +296,12 @@ function Home() {
                 <BookOpen size={27} />
               </div>
 
-              <h3>განათლება</h3>
+              <h3>{t("about.card3Title")}</h3>
 
-              <p>
-                ისწავლე ბულინგის ამოცნობა და გაიგე, როგორ შეგიძლია მისი
-                პრევენცია.
-              </p>
+              <p>{t("about.card3Text")}</p>
 
               <a href="#problems">
-                გაიგე მეტი <ChevronRight size={16} />
+                {t("about.more")} <ChevronRight size={16} />
               </a>
             </article>
           </div>
@@ -321,41 +311,38 @@ function Home() {
         <section className="types-section" id="problems">
           <div className="section section-inner">
             <div className="section-heading">
-              <span className="section-label">KNOWLEDGE IS POWER</span>
+              <span className="section-label">{t("types.label")}</span>
 
               <h2>
-                ამოიცანი <span>ბულინგი</span>
+                {t("types.titleA")} <span>{t("types.titleB")}</span>
               </h2>
 
-              <p>
-                ბულინგი სხვადასხვა ფორმით ვლინდება. მისი ამოცნობა პრევენციის
-                პირველი ნაბიჯია.
-              </p>
+              <p>{t("types.desc")}</p>
             </div>
 
             <div className="type-grid">
               <article className="type-card">
                 <div className="type-emoji">💬</div>
-                <h3>ვერბალური</h3>
-                <p>დაცინვა, შეურაცხყოფა და დამამცირებელი სიტყვები.</p>
+                <h3>{t("types.verbalTitle")}</h3>
+                <p>{t("types.verbalText")}</p>
               </article>
 
               <article className="type-card">
                 <div className="type-emoji">🤝</div>
-                <h3>ფიზიკური</h3>
-                <p>ფიზიკური ძალადობა ან სხვისი ნივთების დაზიანება.</p>
+                <h3>{t("types.physicalTitle")}</h3>
+                <p>{t("types.physicalText")}</p>
               </article>
 
               <article className="type-card">
                 <div className="type-emoji">💜</div>
-                <h3>სოციალური</h3>
-                <p>განზრახ გარიყვა, იზოლაცია და ჭორების გავრცელება.</p>
+                <h3>{t("types.socialTitle")}</h3>
+                <p>{t("types.socialText")}</p>
               </article>
 
               <article className="type-card">
                 <div className="type-emoji">📱</div>
-                <h3>კიბერბულინგი</h3>
-                <p>ონლაინ შევიწროება, მუქარა და დამამცირებელი შეტყობინებები.</p>
+                <h3>{t("types.cyberTitle")}</h3>
+                <p>{t("types.cyberText")}</p>
               </article>
             </div>
           </div>
@@ -364,17 +351,14 @@ function Home() {
         {/* MISSION */}
         <section className="mission-section" id="mission">
           <div className="mission-content">
-            <span className="section-label">OUR MISSION</span>
+            <span className="section-label">{t("mission.label")}</span>
 
-            <h2>სიკეთე პატარა ნაბიჯებით იწყება.</h2>
+            <h2>{t("mission.title")}</h2>
 
-            <p>
-              ერთი კეთილი სიტყვა, ერთი მხარდაჭერა და ერთი გაბედული ნაბიჯი
-              შეიძლება დიდი ცვლილების დასაწყისი გახდეს.
-            </p>
+            <p>{t("mission.text")}</p>
 
             <Link to="/report" className="btn-white">
-              გახდი ცვლილების ნაწილი <ArrowRight size={18} />
+              {t("mission.cta")} <ArrowRight size={18} />
             </Link>
           </div>
 
@@ -388,26 +372,22 @@ function Home() {
         <section className="help-section" id="help">
           <div className="help-card">
             <div className="help-text">
-              <span className="section-label">WE ARE HERE FOR YOU</span>
+              <span className="section-label">{t("help.label")}</span>
 
               <h2>
-                შენ მარტო არ ხარ. <span>დახმარება არსებობს.</span>
+                {t("help.titleA")} <span>{t("help.titleB")}</span>
               </h2>
 
-              <p>
-                თუ შენ ან შენს მეგობარს ბულინგის გამოცდილება გაქვთ, ესაუბრეთ
-                სანდო მასწავლებელს, სკოლის ფსიქოლოგს ან ოჯახის წევრს. დახმარების
-                თხოვნა გამბედაობაა.
-              </p>
+              <p>{t("help.text")}</p>
 
               <div className="help-actions">
                 <Link to="/report" className="btn-primary">
-                  მოითხოვე დახმარება <ArrowRight size={18} />
+                  {t("help.cta")} <ArrowRight size={18} />
                 </Link>
 
                 <Link to="/ai-advisor" className="btn-secondary">
                   <Sparkles size={17} />
-                  ჰკითხე AI მრჩეველს
+                  {t("help.ai")}
                 </Link>
               </div>
             </div>
@@ -434,10 +414,10 @@ function Home() {
           </span>
         </Link>
 
-        <p>ერთად შევქმნათ სკოლა, სადაც ყველა თავს უსაფრთხოდ გრძნობს.</p>
+        <p>{t("footer.text")}</p>
 
         <a
-          href="https://www.tbcacademy.ge/"
+          href="https://www.tbceducation.ge/"
           target="_blank"
           rel="noreferrer"
           className="tbc-logo-link"
@@ -471,6 +451,8 @@ function App() {
           }
         />
       </Routes>
+      <LanguageSwitcher />
+      <ThemeToggle />
     </BrowserRouter>
   );
 }

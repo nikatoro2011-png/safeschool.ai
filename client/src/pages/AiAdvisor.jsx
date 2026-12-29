@@ -13,18 +13,14 @@ import {
 } from "lucide-react";
 
 import api from "../api/axios";
+import { useLanguage } from "../context/LanguageContext";
 import "./AiAdvisor.css";
 
 const MAX_MESSAGE_LENGTH = 1500;
 
-const SUGGESTIONS = [
-  "სკოლაში დამცინიან. რა ვქნა?",
-  "ინტერნეტში მემუქრებიან, როგორ მოვიქცე?",
-  "როგორ დაველაპარაკო მასწავლებელს ბულინგის შესახებ?",
-  "მეგობარს ბულინგს უკეთებენ. როგორ დავეხმარო?",
-];
-
 function AiAdvisor() {
+  const { t } = useLanguage();
+
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -32,6 +28,8 @@ function AiAdvisor() {
 
   const bottomRef = useRef(null);
   const inputRef = useRef(null);
+
+  const suggestions = [t("ai.s1"), t("ai.s2"), t("ai.s3"), t("ai.s4")];
 
   // ახალი შეტყობინებისას სია ქვევით ჩამოდის
   useEffect(() => {
@@ -44,14 +42,12 @@ function AiAdvisor() {
     const clean = text.trim();
 
     if (clean.length < 2) {
-      setError("დაწერე ცოტა მეტი — მინიმუმ 2 სიმბოლო.");
+      setError(t("errors.tooShort"));
       return;
     }
 
     if (clean.length > MAX_MESSAGE_LENGTH) {
-      setError(
-        `შეტყობინება ძალიან გრძელია (მაქსიმუმ ${MAX_MESSAGE_LENGTH} სიმბოლო).`
-      );
+      setError(t("errors.tooLong", { max: MAX_MESSAGE_LENGTH }));
       return;
     }
 
@@ -83,9 +79,7 @@ function AiAdvisor() {
 
       setError(
         err.response?.data?.message ||
-          (err.response
-            ? "AI მრჩეველმა ვერ უპასუხა. სცადე თავიდან."
-            : "სერვერთან დაკავშირება ვერ მოხერხდა. შეამოწმე ინტერნეტი და სცადე თავიდან.")
+          (err.response ? t("errors.aiFailed") : t("errors.network"))
       );
     } finally {
       setLoading(false);
@@ -117,22 +111,21 @@ function AiAdvisor() {
 
         <Link to="/" className="ai-back">
           <ArrowLeft size={17} />
-          მთავარზე დაბრუნება
+          {t("common.backHome")}
         </Link>
       </header>
 
       <main className="ai-container">
         <div className="ai-heading">
-          <span className="section-label">AI HELPER</span>
+          <span className="section-label">{t("ai.label")}</span>
 
           <h1>
-            ჰკითხე <span>SafeSchool AI</span>-ს
+            {t("ai.titlePre")}
+            <span>{t("ai.titleBrand")}</span>
+            {t("ai.titlePost")}
           </h1>
 
-          <p>
-            მოგვიყევი, რა გაწუხებს ან რა გინდა იცოდე ბულინგის შესახებ — AI
-            მოგცემს მარტივ, პრაქტიკულ რჩევებს ქართულად.
-          </p>
+          <p>{t("ai.desc")}</p>
         </div>
 
         <section className="ai-chat">
@@ -142,8 +135,8 @@ function AiAdvisor() {
                 <Sparkles size={18} />
               </div>
               <div>
-                <strong>AI მრჩეველი</strong>
-                <small>ბულინგის პრევენციის ასისტენტი</small>
+                <strong>{t("ai.chatTitle")}</strong>
+                <small>{t("ai.chatSub")}</small>
               </div>
             </div>
 
@@ -155,7 +148,7 @@ function AiAdvisor() {
                 disabled={loading}
               >
                 <Trash2 size={15} />
-                ახალი საუბარი
+                {t("ai.newChat")}
               </button>
             )}
           </div>
@@ -168,14 +161,12 @@ function AiAdvisor() {
                   <Bot size={30} />
                 </div>
 
-                <h3>როგორ შემიძლია დაგეხმარო?</h3>
+                <h3>{t("ai.emptyTitle")}</h3>
 
-                <p>
-                  აირჩიე მაგალითი ან დაწერე შენი კითხვა ქვემოთ.
-                </p>
+                <p>{t("ai.emptyText")}</p>
 
                 <div className="ai-suggestions">
-                  {SUGGESTIONS.map((item) => (
+                  {suggestions.map((item) => (
                     <button
                       key={item}
                       type="button"
@@ -216,7 +207,7 @@ function AiAdvisor() {
 
                 <div className="ai-bubble ai-typing">
                   <Loader2 className="ai-spin" size={16} />
-                  <span>AI ფიქრობს...</span>
+                  <span>{t("ai.thinking")}</span>
                 </div>
               </div>
             )}
@@ -246,7 +237,7 @@ function AiAdvisor() {
                   handleSubmit(e);
                 }
               }}
-              placeholder="მაგალითად: სკოლაში ერთი ბიჭი მცინის და არ ვიცი რა ვქნა..."
+              placeholder={t("ai.placeholder")}
               rows={2}
               maxLength={MAX_MESSAGE_LENGTH}
               disabled={loading}
@@ -254,7 +245,7 @@ function AiAdvisor() {
 
             <div className="ai-form-bottom">
               <span className="ai-counter">
-                {input.length}/{MAX_MESSAGE_LENGTH} • Enter — გაგზავნა
+                {input.length}/{MAX_MESSAGE_LENGTH} • {t("ai.enterHint")}
               </span>
 
               <button
@@ -267,15 +258,12 @@ function AiAdvisor() {
                 ) : (
                   <Send size={17} />
                 )}
-                გაგზავნა
+                {t("ai.send")}
               </button>
             </div>
           </form>
 
-          <p className="ai-disclaimer">
-            AI პასუხები მხოლოდ მხარდაჭერისთვისაა და არ ცვლის ფსიქოლოგს, ექიმს
-            ან მასწავლებელს. თუ საფრთხეში ხარ — დარეკე 112-ზე.
-          </p>
+          <p className="ai-disclaimer">{t("ai.disclaimer")}</p>
         </section>
       </main>
     </div>

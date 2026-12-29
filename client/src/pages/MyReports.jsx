@@ -19,26 +19,34 @@ import {
 
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 import "./MyReports.css";
 
-const CATEGORY_LABELS = {
-  verbal: "ვერბალური",
-  physical: "ფიზიკური",
-  social: "სოციალური",
-  cyber: "კიბერბულინგი",
-  other: "სხვა",
+const CATEGORY_KEYS = {
+  verbal: "my.catVerbal",
+  physical: "my.catPhysical",
+  social: "my.catSocial",
+  cyber: "my.catCyber",
+  other: "my.catOther",
 };
 
-const STATUS_LABELS = {
-  Pending: "მოლოდინში",
-  "In Review": "განხილვაში",
-  Resolved: "მოგვარებული",
+const STATUS_KEYS = {
+  Pending: "my.statusPending",
+  "In Review": "my.statusInReview",
+  Resolved: "my.statusResolved",
 };
 
-function formatDate(value) {
+const DATE_LOCALES = {
+  ka: "ka-GE",
+  en: "en-US",
+  ru: "ru-RU",
+  es: "es-ES",
+};
+
+function formatDate(value, lang) {
   if (!value) return "";
 
-  return new Date(value).toLocaleDateString("ka-GE", {
+  return new Date(value).toLocaleDateString(DATE_LOCALES[lang] || "ka-GE", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -47,6 +55,7 @@ function formatDate(value) {
 
 function MyReports() {
   const { user, logout } = useAuth();
+  const { t, lang } = useLanguage();
 
   const [reports, setReports] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -82,9 +91,7 @@ function MyReports() {
 
       setError(
         err.response?.data?.message ||
-          (err.response
-            ? "რეპორტების ჩატვირთვა ვერ მოხერხდა. სცადე თავიდან."
-            : "სერვერთან დაკავშირება ვერ მოხერხდა. შეამოწმე ინტერნეტი და სცადე თავიდან.")
+          (err.response ? t("errors.loadFailed") : t("errors.network"))
       );
     } finally {
       setLoading(false);
@@ -127,7 +134,7 @@ function MyReports() {
     setEditError("");
 
     if (editForm.description.trim().length < 10) {
-      setEditError("აღწერა უნდა შეიცავდეს მინიმუმ 10 სიმბოლოს.");
+      setEditError(t("errors.descriptionMin"));
       return;
     }
 
@@ -144,16 +151,14 @@ function MyReports() {
         prev.map((item) => (item._id === reportId ? data.report : item))
       );
       setEditingId(null);
-      setSuccess("რეპორტი წარმატებით განახლდა.");
+      setSuccess("my.successUpdate");
     } catch (err) {
       if (err.response?.status === 401) {
         logout();
         return;
       }
 
-      setEditError(
-        err.response?.data?.message || "შენახვა ვერ მოხერხდა. სცადე თავიდან."
-      );
+      setEditError(err.response?.data?.message || t("errors.saveFailed"));
     } finally {
       setSaving(false);
     }
@@ -169,16 +174,14 @@ function MyReports() {
 
       setReports((prev) => prev.filter((item) => item._id !== reportId));
       setDeletingId(null);
-      setSuccess("რეპორტი წარმატებით წაიშალა.");
+      setSuccess("my.successDelete");
     } catch (err) {
       if (err.response?.status === 401) {
         logout();
         return;
       }
 
-      setActionError(
-        err.response?.data?.message || "წაშლა ვერ მოხერხდა. სცადე თავიდან."
-      );
+      setActionError(err.response?.data?.message || t("errors.deleteFailed"));
     } finally {
       setDeleteBusyId(null);
     }
@@ -197,46 +200,45 @@ function MyReports() {
 
         <Link to="/" className="my-back">
           <ArrowLeft size={17} />
-          მთავარზე დაბრუნება
+          {t("common.backHome")}
         </Link>
       </header>
 
       <main className="my-container">
 
         <div className="my-heading">
-          <span className="section-label">YOUR REPORTS</span>
+          <span className="section-label">{t("my.label")}</span>
 
           <h1>
-            გამარჯობა, <span>{user?.name}</span>!
+            {t("my.helloPrefix")}
+            <span>{user?.name}</span>
+            {t("my.helloSuffix")}
           </h1>
 
-          <p>
-            აქ ჩანს შენი სახელით გაგზავნილი შეტყობინებები. ანონიმურად
-            გაგზავნილი რეპორტები აქ არ ჩანს — ისინი შენს ანგარიშს არ უკავშირდება.
-          </p>
+          <p>{t("my.desc")}</p>
         </div>
 
         <div className="my-toolbar">
           <span className="my-count">
             {!loading && !error
-              ? `სულ: ${reports.length} შეტყობინება`
-              : "შენი შეტყობინებები"}
+              ? t("my.countTotal", { count: reports.length })
+              : t("my.countDefault")}
           </span>
 
           <Link to="/report" className="my-new-btn">
             <Plus size={18} />
-            ახალი შეტყობინება
+            {t("my.newBtn")}
           </Link>
         </div>
 
         {success && (
           <div className="my-banner success" role="status">
             <CheckCircle size={18} />
-            <span>{success}</span>
+            <span>{t(success)}</span>
             <button
               type="button"
               onClick={() => setSuccess("")}
-              aria-label="დახურვა"
+              aria-label={t("my.close")}
             >
               <X size={16} />
             </button>
@@ -250,7 +252,7 @@ function MyReports() {
             <button
               type="button"
               onClick={() => setActionError("")}
-              aria-label="დახურვა"
+              aria-label={t("my.close")}
             >
               <X size={16} />
             </button>
@@ -261,8 +263,8 @@ function MyReports() {
         {loading && (
           <div className="my-state">
             <Loader2 className="my-spin" size={38} />
-            <h3>იტვირთება...</h3>
-            <p>ვიღებთ შენს რეპორტებს.</p>
+            <h3>{t("my.loadingTitle")}</h3>
+            <p>{t("my.loadingText")}</p>
           </div>
         )}
 
@@ -270,11 +272,11 @@ function MyReports() {
         {!loading && error && (
           <div className="my-state error">
             <AlertCircle size={42} />
-            <h3>ვერ ჩამოიტვირთა</h3>
+            <h3>{t("my.errorTitle")}</h3>
             <p>{error}</p>
             <button type="button" className="my-btn-primary" onClick={loadReports}>
               <RefreshCw size={16} />
-              თავიდან ცდა
+              {t("my.retry")}
             </button>
           </div>
         )}
@@ -285,14 +287,11 @@ function MyReports() {
             <div className="my-state-icon">
               <FileText size={36} />
             </div>
-            <h3>ჯერ არაფერი გაქვს გაგზავნილი</h3>
-            <p>
-              თუ რამე გაწუხებს, შეგიძლია მოგვწერო — სახელით ან ანონიმურად.
-              შენი ხმა მნიშვნელოვანია.
-            </p>
+            <h3>{t("my.emptyTitle")}</h3>
+            <p>{t("my.emptyText")}</p>
             <Link to="/report" className="my-btn-primary">
               <Plus size={17} />
-              შეტყობინების გაგზავნა
+              {t("my.emptyBtn")}
             </Link>
           </div>
         )}
@@ -308,7 +307,9 @@ function MyReports() {
 
                   <div className="my-card-top">
                     <span className="my-badge">
-                      {CATEGORY_LABELS[report.category] || report.category}
+                      {CATEGORY_KEYS[report.category]
+                        ? t(CATEGORY_KEYS[report.category])
+                        : report.category}
                     </span>
 
                     <span
@@ -316,41 +317,43 @@ function MyReports() {
                         .toLowerCase()
                         .replace(/\s+/g, "-")}`}
                     >
-                      {STATUS_LABELS[report.status] || report.status}
+                      {STATUS_KEYS[report.status]
+                        ? t(STATUS_KEYS[report.status])
+                        : report.status}
                     </span>
                   </div>
 
                   {isEditing ? (
                     <div className="my-edit">
                       <label>
-                        ბულინგის ტიპი
+                        {t("my.editCategory")}
                         <select
                           value={editForm.category}
                           onChange={(e) =>
                             setEditForm({ ...editForm, category: e.target.value })
                           }
                         >
-                          {Object.entries(CATEGORY_LABELS).map(([value, label]) => (
+                          {Object.entries(CATEGORY_KEYS).map(([value, key]) => (
                             <option key={value} value={value}>
-                              {label}
+                              {t(key)}
                             </option>
                           ))}
                         </select>
                       </label>
 
                       <label>
-                        სად მოხდა შემთხვევა?
+                        {t("my.editLocation")}
                         <input
                           value={editForm.location}
                           onChange={(e) =>
                             setEditForm({ ...editForm, location: e.target.value })
                           }
-                          placeholder="მაგალითად: სკოლის დერეფანში"
+                          placeholder={t("my.editLocationPlaceholder")}
                         />
                       </label>
 
                       <label>
-                        აღწერა
+                        {t("my.editDescription")}
                         <textarea
                           rows="5"
                           value={editForm.description}
@@ -376,12 +379,12 @@ function MyReports() {
                           {saving ? (
                             <>
                               <Loader2 className="my-spin" size={16} />
-                              ინახება...
+                              {t("my.saving")}
                             </>
                           ) : (
                             <>
                               <Save size={16} />
-                              შენახვა
+                              {t("my.save")}
                             </>
                           )}
                         </button>
@@ -392,7 +395,7 @@ function MyReports() {
                           onClick={cancelEdit}
                           disabled={saving}
                         >
-                          გაუქმება
+                          {t("my.cancel")}
                         </button>
                       </div>
                     </div>
@@ -410,13 +413,13 @@ function MyReports() {
 
                         <span>
                           <Calendar size={14} />
-                          {formatDate(report.createdAt)}
+                          {formatDate(report.createdAt, lang)}
                         </span>
                       </div>
 
                       {deletingId === report._id ? (
                         <div className="my-confirm">
-                          <span>ნამდვილად გინდა ამ რეპორტის წაშლა?</span>
+                          <span>{t("my.confirmDelete")}</span>
 
                           <div className="my-actions">
                             <button
@@ -426,8 +429,8 @@ function MyReports() {
                               disabled={deleteBusyId === report._id}
                             >
                               {deleteBusyId === report._id
-                                ? "იშლება..."
-                                : "დიახ, წაშალე"}
+                                ? t("my.deleting")
+                                : t("my.yesDelete")}
                             </button>
 
                             <button
@@ -436,7 +439,7 @@ function MyReports() {
                               onClick={() => setDeletingId(null)}
                               disabled={deleteBusyId === report._id}
                             >
-                              გაუქმება
+                              {t("my.cancel")}
                             </button>
                           </div>
                         </div>
@@ -448,7 +451,7 @@ function MyReports() {
                             onClick={() => startEdit(report)}
                           >
                             <Pencil size={15} />
-                            რედაქტირება
+                            {t("my.edit")}
                           </button>
 
                           <button
@@ -460,7 +463,7 @@ function MyReports() {
                             }}
                           >
                             <Trash2 size={15} />
-                            წაშლა
+                            {t("my.delete")}
                           </button>
                         </div>
                       )}

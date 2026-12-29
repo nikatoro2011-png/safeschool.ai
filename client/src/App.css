@@ -918,8 +918,9 @@ button {
     width: 82%;
     padding: 16px;
   }
+}
 
-  .people-art {
+.people-art {
     height: 165px;
   }
 
@@ -968,7 +969,6 @@ button {
   .help-visual {
     align-self: center;
   }
-}
 
 .nav-user,
 .nav-logout {

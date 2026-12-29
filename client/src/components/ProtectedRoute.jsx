@@ -1,8 +1,10 @@
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 
 function ProtectedRoute({ children }) {
   const { user, checking } = useAuth();
+  const { t } = useLanguage();
   const location = useLocation();
 
   // სანამ ტოკენს სერვერი ამოწმებს, ვაჩვენებთ ჩატვირთვას
@@ -10,7 +12,7 @@ function ProtectedRoute({ children }) {
     return (
       <div className="protected-loading">
         <div className="protected-spinner"></div>
-        <p>მიმდინარეობს შემოწმება...</p>
+        <p>{t("protected.checking")}</p>
       </div>
     );
   }

@@ -1,0 +1,837 @@
+/* ============================================================
+   SafeSchool.AI — Dark Mode
+   მოქმედებს მხოლოდ მაშინ, როცა <html data-theme="dark">-ია.
+   ღია თემას არაფერი ეცვლება — ეს მხოლოდ ფერებს გადაფარავს.
+   ============================================================ */
+
+/* ---------- საფუძველი ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background: #0f1020;
+  color: #eceaf7;
+}
+
+html[data-theme="dark"] body {
+  background: #0f1020;
+  color: #eceaf7;
+}
+
+html[data-theme="dark"] ::selection {
+  background: #3b3380;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #7f7c99;
+}
+
+/* ---------- თემის ღილაკი ---------- */
+.theme-toggle {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 100;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 1px solid #dedaf1;
+  background: #ffffff;
+  color: #5b4bc2;
+  box-shadow: 0 10px 28px #29213d26;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px #29213d33;
+}
+
+html[data-theme="dark"] .theme-toggle {
+  background: #1e2138;
+  border-color: #343257;
+  color: #ffd750;
+  box-shadow: 0 10px 28px #00000066;
+}
+
+/* ============================================================
+   მთავარი გვერდი (App.css)
+   ============================================================ */
+html[data-theme="dark"] .website {
+  background: #0f1020;
+}
+
+html[data-theme="dark"] .brand {
+  color: #f1effb;
+}
+
+html[data-theme="dark"] .brand-ai {
+  color: #a99cff;
+}
+
+html[data-theme="dark"] .nav-links a {
+  color: #b4b1ca;
+}
+
+html[data-theme="dark"] .nav-links a:hover {
+  color: #c1b6ff;
+}
+
+html[data-theme="dark"] .mobile-menu {
+  color: #bdb2ff;
+}
+
+html[data-theme="dark"] .nav-user {
+  color: #c1b6ff;
+}
+
+html[data-theme="dark"] .nav-logout {
+  border-color: #343257;
+  color: #b4b1ca;
+}
+
+html[data-theme="dark"] .nav-logout:hover {
+  color: #ff9dbb;
+  border-color: #5a3346;
+  background: #2a1c2b;
+}
+
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .section-label {
+  color: #b3a7ff;
+}
+
+html[data-theme="dark"] .eyebrow {
+  background: #23203f;
+}
+
+html[data-theme="dark"] .hero h1 {
+  color: #f3f1fc;
+}
+
+html[data-theme="dark"] .hero h1 span {
+  color: #a99cff;
+}
+
+html[data-theme="dark"] .hero-description {
+  color: #a9a6c0;
+}
+
+html[data-theme="dark"] .btn-secondary {
+  border-color: #343257;
+  color: #c1b6ff;
+  background: transparent;
+}
+
+html[data-theme="dark"] .btn-secondary:hover {
+  background: #211f3d;
+  border-color: #4b4480;
+}
+
+html[data-theme="dark"] .trust-line {
+  color: #a9a6c0;
+}
+
+html[data-theme="dark"] .trust-icon {
+  background: #183328;
+  color: #63d8a5;
+}
+
+/* HERO ილუსტრაცია */
+html[data-theme="dark"] .hero-art {
+  background: linear-gradient(140deg, #231f45, #34203c);
+}
+
+html[data-theme="dark"] .art-glow {
+  background: #6a55d8;
+  opacity: 0.35;
+}
+
+html[data-theme="dark"] .art-card {
+  background: #191b31;
+  box-shadow: 0 25px 70px #0000004d;
+}
+
+html[data-theme="dark"] .art-top {
+  color: #a6a2be;
+}
+
+html[data-theme="dark"] .art-top svg {
+  color: #b3a7ff;
+}
+
+html[data-theme="dark"] .people-art {
+  background: linear-gradient(145deg, #262447, #36243f);
+}
+
+html[data-theme="dark"] .art-message h3 {
+  color: #eeecf8;
+}
+
+html[data-theme="dark"] .art-message p {
+  color: #9d99b6;
+}
+
+html[data-theme="dark"] .floating-card {
+  background: #1d1f37;
+  box-shadow: 0 15px 40px #00000059;
+}
+
+html[data-theme="dark"] .floating-card strong {
+  color: #eceaf7;
+}
+
+html[data-theme="dark"] .floating-card small {
+  color: #9d99b6;
+}
+
+html[data-theme="dark"] .purple-bg {
+  background: #2b2752;
+  color: #b9adff;
+}
+
+html[data-theme="dark"] .pink-bg {
+  background: #3a2334;
+  color: #ff9dbd;
+}
+
+/* სტატისტიკა */
+html[data-theme="dark"] .stats {
+  border-color: #262a47;
+  box-shadow: 0 12px 40px #00000040;
+}
+
+html[data-theme="dark"] .stat-item {
+  color: #a99cff;
+}
+
+html[data-theme="dark"] .stat-item strong {
+  color: #eceaf7;
+}
+
+html[data-theme="dark"] .stat-item span {
+  color: #9a97b2;
+}
+
+/* სექციების სათაურები */
+html[data-theme="dark"] .section-heading h2 {
+  color: #f0eefb;
+}
+
+html[data-theme="dark"] .section-heading h2 span {
+  color: #a99cff;
+}
+
+html[data-theme="dark"] .section-heading p {
+  color: #a5a2bd;
+}
+
+/* ბარათები — About */
+html[data-theme="dark"] .feature-card {
+  background: #171930;
+  border-color: #262a47;
+}
+
+html[data-theme="dark"] .feature-card:hover {
+  box-shadow: 0 20px 50px #0000004d;
+  border-color: #4a4287;
+}
+
+html[data-theme="dark"] .icon-purple {
+  background: #2b2752;
+  color: #b3a7ff;
+}
+
+html[data-theme="dark"] .icon-pink {
+  background: #3a2334;
+  color: #ff9dbb;
+}
+
+html[data-theme="dark"] .icon-blue {
+  background: #1c2f4a;
+  color: #7db6f5;
+}
+
+html[data-theme="dark"] .feature-card h3 {
+  color: #eceaf7;
+}
+
+html[data-theme="dark"] .feature-card p {
+  color: #a5a2bd;
+}
+
+html[data-theme="dark"] .feature-card a {
+  color: #b3a7ff;
+}
+
+/* ბულინგის ტიპები */
+html[data-theme="dark"] .types-section {
+  background: linear-gradient(135deg, #15162d, #221629);
+}
+
+html[data-theme="dark"] .type-card {
+  background: #191b32;
+  border-color: #282c4a;
+}
+
+html[data-theme="dark"] .type-card:hover {
+  box-shadow: 0 15px 35px #0000004d;
+}
+
+html[data-theme="dark"] .type-emoji {
+  background: #272346;
+}
+
+html[data-theme="dark"] .type-card h3 {
+  color: #eceaf7;
+}
+
+html[data-theme="dark"] .type-card p {
+  color: #a5a2bd;
+}
+
+/* მისია — იისფერი ბლოკი ისედაც მუქ თემაში კარგად გამოიყურება */
+html[data-theme="dark"] .mission-section .section-label {
+  color: #ece7ff;
+}
+
+/* დახმარება */
+html[data-theme="dark"] .help-card {
+  background: #171930;
+  border-color: #262a47;
+}
+
+html[data-theme="dark"] .help-text h2 {
+  color: #f0eefb;
+}
+
+html[data-theme="dark"] .help-text h2 span {
+  color: #a99cff;
+}
+
+html[data-theme="dark"] .help-text p {
+  color: #a5a2bd;
+}
+
+html[data-theme="dark"] .help-circle {
+  background: linear-gradient(140deg, #2a2452, #3a2334);
+  color: #b3a7ff;
+}
+
+/* ფუტერი */
+html[data-theme="dark"] .footer {
+  background: #0a0b16;
+}
+
+html[data-theme="dark"] .footer p {
+  color: #a9a6c0;
+}
+
+html[data-theme="dark"] .footer-bottom {
+  color: #8e8ba6;
+  border-top-color: #ffffff14;
+}
+
+/* მობილური მენიუ */
+@media (max-width: 700px) {
+  html[data-theme="dark"] .nav-links {
+    background: #1b1d36;
+    box-shadow: 0 15px 40px #00000066;
+  }
+}
+
+/* ProtectedRoute-ის ჩატვირთვა */
+html[data-theme="dark"] .protected-loading {
+  background: #0f1020;
+  color: #a9a6c0;
+}
+
+html[data-theme="dark"] .protected-spinner {
+  border-color: #2c2f55;
+  border-top-color: #a99cff;
+}
+
+/* ============================================================
+   რეპორტის ფორმა (pages/Report.css)
+   ============================================================ */
+html[data-theme="dark"] .report-page {
+  background: #0f1020;
+}
+
+html[data-theme="dark"] .back-link {
+  color: #b3a7ff;
+}
+
+html[data-theme="dark"] .report-heading h1 {
+  color: #f0eefb;
+}
+
+html[data-theme="dark"] .report-heading h1 span {
+  color: #a99cff;
+}
+
+html[data-theme="dark"] .report-heading p {
+  color: #a5a2bd;
+}
+
+html[data-theme="dark"] .report-form,
+html[data-theme="dark"] .success-card {
+  background: #171930;
+  border-color: #262a47;
+  box-shadow: 0 15px 50px #00000040;
+}
+
+html[data-theme="dark"] .privacy-box {
+  background: #272346;
+  color: #b3a7ff;
+}
+
+html[data-theme="dark"] .privacy-box p {
+  color: #a5a2bd;
+}
+
+html[data-theme="dark"] .report-form h3 {
+  color: #eceaf7;
+}
+
+html[data-theme="dark"] .identity-option {
+  background: #13152a;
+  border-color: #2c3050;
+  color: #b3a7ff;
+}
+
+html[data-theme="dark"] .identity-option strong {
+  color: #eceaf7;
+}
+
+html[data-theme="dark"] .identity-option small {
+  color: #9a97b2;
+}
+
+html[data-theme="dark"] .identity-option.selected {
+  background: #272346;
+  border-color: #8b7bf0;
+}
+
+html[data-theme="dark"] .form-group label {
+  color: #d5d3e6;
+}
+
+html[data-theme="dark"] .form-group input,
+html[data-theme="dark"] .form-group select,
+html[data-theme="dark"] .form-group textarea {
+  background: #12142a;
+  border-color: #2c3050;
+  color: #eceaf7;
+}
+
+html[data-theme="dark"] .form-group input:focus,
+html[data-theme="dark"] .form-group select:focus,
+html[data-theme="dark"] .form-group textarea:focus {
+  border-color: #8b7bf0;
+  box-shadow: 0 0 0 3px #8b7bf029;
+}
+
+html[data-theme="dark"] .form-hint {
+  color: #8e8ba6;
+}
+
+html[data-theme="dark"] .form-error {
+  background: #3a1f26;
+  color: #ff9d9d;
+}
+
+html[data-theme="dark"] .form-footer {
+  color: #8e8ba6;
+}
+
+html[data-theme="dark"] .success-card h2 {
+  color: #eceaf7;
+}
+
+html[data-theme="dark"] .success-card p {
+  color: #a5a2bd;
+}
+
+/* ============================================================
+   შესვლა / რეგისტრაცია (pages/Login.css)
+   ============================================================ */
+html[data-theme="dark"] .login-page {
+  background: linear-gradient(135deg, #121028, #1a1533);
+}
+
+html[data-theme="dark"] .login-header .brand {
+  color: #f0eefb;
+}
+
+html[data-theme="dark"] .login-back {
+  color: #b3a7ff;
+}
+
+html[data-theme="dark"] .login-card {
+  background: #171930;
+  border-color: #262a47;
+  box-shadow: 0 20px 60px #0000004d;
+}
+
+html[data-theme="dark"] .login-icon {
+  background: #272346;
+  color: #b3a7ff;
+}
+
+html[data-theme="dark"] .login-card .section-label {
+  color: #b3a7ff;
+}
+
+html[data-theme="dark"] .login-card h1 {
+  color: #f0eefb;
+}
+
+html[data-theme="dark"] .login-subtitle {
+  color: #9a97b2;
+}
+
+html[data-theme="dark"] .login-tabs {
+  background: #12142a;
+}
+
+html[data-theme="dark"] .login-tabs button {
+  color: #a5a2bd;
+}
+
+html[data-theme="dark"] .login-tabs button.active {
+  background: #272346;
+  color: #c1b6ff;
+  box-shadow: 0 3px 12px #00000040;
+}
+
+html[data-theme="dark"] .login-field label {
+  color: #d5d3e6;
+}
+
+html[data-theme="dark"] .login-input {
+  background: #12142a;
+  border-color: #2c3050;
+  color: #a99cff;
+}
+
+html[data-theme="dark"] .login-input input {
+  color: #eceaf7;
+}
+
+html[data-theme="dark"] .login-input:focus-within {
+  border-color: #8b7bf0;
+  box-shadow: 0 0 0 3px #8b7bf029;
+}
+
+html[data-theme="dark"] .login-message {
+  background: #272346;
+  color: #c1b6ff;
+}
+
+html[data-theme="dark"] .login-message.error {
+  background: #3a1f26;
+  color: #ff9d9d;
+}
+
+html[data-theme="dark"] .login-footer {
+  color: #8e8ba6;
+}
+
+/* ============================================================
+   AI მრჩეველი (pages/AiAdvisor.css)
+   ============================================================ */
+html[data-theme="dark"] .ai-page {
+  background: #0f1020;
+}
+
+html[data-theme="dark"] .ai-back {
+  color: #b3a7ff;
+}
+
+html[data-theme="dark"] .ai-heading h1 {
+  color: #f0eefb;
+}
+
+html[data-theme="dark"] .ai-heading h1 span {
+  color: #a99cff;
+}
+
+html[data-theme="dark"] .ai-heading p {
+  color: #a5a2bd;
+}
+
+html[data-theme="dark"] .ai-chat {
+  background: #171930;
+  border-color: #262a47;
+  box-shadow: 0 15px 50px #00000040;
+}
+
+html[data-theme="dark"] .ai-chat-top {
+  background: #1b1d37;
+  border-bottom-color: #262a47;
+}
+
+html[data-theme="dark"] .ai-chat-title strong {
+  color: #eceaf7;
+}
+
+html[data-theme="dark"] .ai-chat-title small {
+  color: #9a97b2;
+}
+
+html[data-theme="dark"] .ai-clear {
+  background: #12142a;
+  border-color: #2c3050;
+  color: #b4b1ca;
+}
+
+html[data-theme="dark"] .ai-clear:hover:not(:disabled) {
+  border-color: #4a4287;
+  color: #c1b6ff;
+  background: #1f2140;
+}
+
+html[data-theme="dark"] .ai-messages {
+  background: #13152a;
+}
+
+html[data-theme="dark"] .ai-empty-icon {
+  background: #272346;
+  color: #b3a7ff;
+}
+
+html[data-theme="dark"] .ai-empty h3 {
+  color: #eceaf7;
+}
+
+html[data-theme="dark"] .ai-empty p {
+  color: #a5a2bd;
+}
+
+html[data-theme="dark"] .ai-suggestion {
+  background: #1c1e3a;
+  border-color: #2c3050;
+  color: #c1b6ff;
+}
+
+html[data-theme="dark"] .ai-suggestion:hover:not(:disabled) {
+  background: #272346;
+  border-color: #4a4287;
+}
+
+html[data-theme="dark"] .ai-message-avatar {
+  background: #272346;
+  color: #b3a7ff;
+}
+
+html[data-theme="dark"] .ai-message.user .ai-message-avatar {
+  background: #302a5a;
+  color: #d5cdff;
+}
+
+html[data-theme="dark"] .ai-bubble {
+  background: #1e2138;
+  color: #e3e1f0;
+}
+
+/* მომხმარებლის ბუშტი ისედაც იისფერი გრადიენტია — უცვლელი რჩება */
+
+html[data-theme="dark"] .ai-typing {
+  color: #a5a2bd;
+}
+
+html[data-theme="dark"] .ai-error {
+  background: #3a1f26;
+  color: #ff9d9d;
+}
+
+html[data-theme="dark"] .ai-form {
+  background: #1b1d37;
+  border-top-color: #262a47;
+}
+
+html[data-theme="dark"] .ai-form textarea {
+  background: #12142a;
+  border-color: #2c3050;
+  color: #eceaf7;
+}
+
+html[data-theme="dark"] .ai-form textarea:focus {
+  border-color: #8b7bf0;
+  box-shadow: 0 0 0 3px #8b7bf029;
+}
+
+html[data-theme="dark"] .ai-form textarea:disabled {
+  background: #181a2f;
+  color: #8e8ba6;
+}
+
+html[data-theme="dark"] .ai-counter {
+  color: #8e8ba6;
+}
+
+html[data-theme="dark"] .ai-disclaimer {
+  background: #1b1d37;
+  color: #8e8ba6;
+}
+
+/* ============================================================
+   ჩემი რეპორტები (pages/MyReports.css)
+   ============================================================ */
+html[data-theme="dark"] .myreports-page {
+  background: #0f1020;
+}
+
+html[data-theme="dark"] .my-back {
+  color: #b3a7ff;
+}
+
+html[data-theme="dark"] .my-heading h1 {
+  color: #f0eefb;
+}
+
+html[data-theme="dark"] .my-heading h1 span {
+  color: #a99cff;
+}
+
+html[data-theme="dark"] .my-heading p {
+  color: #a5a2bd;
+}
+
+html[data-theme="dark"] .my-count {
+  color: #a5a2bd;
+}
+
+html[data-theme="dark"] .my-banner.success {
+  background: #17352a;
+  color: #63d8a5;
+}
+
+html[data-theme="dark"] .my-banner.error {
+  background: #3a1f26;
+  color: #ff9d9d;
+}
+
+html[data-theme="dark"] .my-state {
+  background: #171930;
+  border-color: #262a47;
+  box-shadow: 0 15px 50px #00000040;
+  color: #a5a2bd;
+}
+
+html[data-theme="dark"] .my-state h3 {
+  color: #eceaf7;
+}
+
+html[data-theme="dark"] .my-state.error h3 {
+  color: #ff9d9d;
+}
+
+html[data-theme="dark"] .my-state.error > svg {
+  color: #ff8d8d;
+}
+
+html[data-theme="dark"] .my-state > .my-spin {
+  color: #a99cff;
+}
+
+html[data-theme="dark"] .my-state-icon {
+  background: #272346;
+  color: #b3a7ff;
+}
+
+html[data-theme="dark"] .my-btn-ghost {
+  background: #12142a;
+  border-color: #2c3050;
+  color: #c9c6dc;
+}
+
+html[data-theme="dark"] .my-btn-ghost:hover:not(:disabled) {
+  border-color: #4a4287;
+  color: #c1b6ff;
+  background: #1f2140;
+}
+
+html[data-theme="dark"] .my-btn-ghost.danger:hover:not(:disabled) {
+  border-color: #5a3346;
+  color: #ff9dbb;
+  background: #2a1c2b;
+}
+
+html[data-theme="dark"] .my-btn-danger {
+  background: #331d26;
+  border-color: #5a3346;
+  color: #ff9dbb;
+}
+
+html[data-theme="dark"] .my-btn-danger:hover:not(:disabled) {
+  background: #40232e;
+}
+
+html[data-theme="dark"] .my-card {
+  background: #171930;
+  border-color: #262a47;
+  box-shadow: 0 12px 35px #00000038;
+}
+
+html[data-theme="dark"] .my-badge {
+  background: #272346;
+  color: #c1b6ff;
+}
+
+html[data-theme="dark"] .my-status.status-pending {
+  background: #3a2c16;
+  color: #f3c26a;
+}
+
+html[data-theme="dark"] .my-status.status-in-review {
+  background: #172c47;
+  color: #8bbcf5;
+}
+
+html[data-theme="dark"] .my-status.status-resolved {
+  background: #17352a;
+  color: #63d8a5;
+}
+
+html[data-theme="dark"] .my-description {
+  color: #e3e1f0;
+}
+
+html[data-theme="dark"] .my-meta {
+  color: #9a97b2;
+}
+
+html[data-theme="dark"] .my-confirm {
+  background: #2a1c2b;
+  border-color: #4a2a3c;
+  color: #ffa7bd;
+}
+
+html[data-theme="dark"] .my-edit label {
+  color: #d5d3e6;
+}
+
+html[data-theme="dark"] .my-edit select,
+html[data-theme="dark"] .my-edit input,
+html[data-theme="dark"] .my-edit textarea {
+  background: #12142a;
+  border-color: #2c3050;
+  color: #eceaf7;
+}
+
+html[data-theme="dark"] .my-edit select:focus,
+html[data-theme="dark"] .my-edit input:focus,
+html[data-theme="dark"] .my-edit textarea:focus {
+  border-color: #8b7bf0;
+  box-shadow: 0 0 0 3px #8b7bf029;
+}
+
+html[data-theme="dark"] .my-error-text {
+  background: #3a1f26;
+  color: #ff9d9d;
+}
