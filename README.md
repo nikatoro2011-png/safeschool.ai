@@ -123,6 +123,38 @@ VITE_API_URL=http://localhost:5000/api
 - `VITE_API_URL` იწერება ბილდის დროს — ცვლადის შეცვლის შემდეგ საჭიროა ხელახალი დეპლოი (Manual Deploy).
 - CORS სერვერზე ღიაა (`cors()`), ავტორიზაცია JWT-ით მიდის `Authorization: Bearer` header-ით, ამიტომ სხვა დომენიდან მუშაობს.
 
+## მონაცემთა ბაზის სქემა (MongoDB / Mongoose)
+
+ბაზა: `safeschool` (MongoDB Atlas). კოლექციები: **`users`** და **`reports`**.
+
+### `users` — მოდელი `User` (`server/models/User.js`)
+
+| ველი | ტიპი | მოთხოვნები | აღწერა |
+|---|---|---|---|
+| `name` | String | `required`, `trim` | მომხმარებლის სახელი |
+| `email` | String | `required`, `unique`, `lowercase`, `trim` | ელფოსტა (ლოგინის იდენტიფიკატორი) |
+| `password` | String | `required` | **bcrypt**-ჰეში (10 რაუნდი) — ღიად არ ინახება |
+| `role` | String | `enum: ["student", "admin"]`, default `"student"` | როლი; ადმინს მხოლოდ Atlas-ში ვცვლით |
+| `createdAt` | Date | default `Date.now` | რეგისტრაციის დრო |
+
+### `reports` — მოდელი `Report` (`server/models/Report.js`)
+
+| ველი | ტიპი | მოთხოვნები | აღწერა |
+|---|---|---|---|
+| `user` | ObjectId → `User` | default `null` | ავტორი — მხოლოდ სახელით გაგზავნილი რეპორტისთვის; **ანონიმურს `null`** |
+| `name` | String | default `""`, max 100 | სახელი (სახელით გაგზავნისას) |
+| `email` | String | default `""`, max 150, `lowercase` | ელფოსტა (არასავალდებულო) |
+| `category` | String | `required`, `enum: ["verbal", "physical", "social", "cyber", "other"]` | ბულინგის ტიპი |
+| `description` | String | `required`, min 10, max 5000, `trim` | მომხდარის აღწერა |
+| `location` | String | default `""`, max 200 | სად მოხდა |
+| `anonymous` | Boolean | default `true` | ანონიმურია თუ არა |
+| `status` | String | `enum: ["Pending", "In Review", "Resolved"]`, default `"Pending"` | სტატუსი — ცვლის მხოლოდ ადმინი |
+| `createdAt` | Date | default `Date.now` | შექმნის დრო |
+
+**კავშირი:** `Report.user → User._id` (1 მომხმარებელი : N რეპორტი). ანონიმური რეპორტი მომხმარებელს არასდროს უკავშირდება.
+
+**ინდექსი:** `{ user: 1, createdAt: -1 }` — „ჩემი რეპორტების“ სიის სწრაფი დალაგებისთვის.
+
 ## API ენდპოინტები
 
 ### ავტორიზაცია — `/api/auth`
